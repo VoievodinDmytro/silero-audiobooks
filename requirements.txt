@@ -1,0 +1,12 @@
+num2words==0.5.14
+numpy==2.2.6
+soundfile==0.14.0
+tkinterdnd2==0.7.0; sys_platform == "win32"
+winrt-runtime==3.2.1; sys_platform == "win32"
+winrt-Windows.Foundation==3.2.1; sys_platform == "win32"
+winrt-Windows.Foundation.Collections==3.2.1; sys_platform == "win32"
+winrt-Windows.Media==3.2.1; sys_platform == "win32"
+winrt-Windows.Media.Core==3.2.1; sys_platform == "win32"
+winrt-Windows.Media.Playback==3.2.1; sys_platform == "win32"
+winrt-Windows.Storage==3.2.1; sys_platform == "win32"
+winrt-Windows.Storage.Streams==3.2.1; sys_platform == "win32"

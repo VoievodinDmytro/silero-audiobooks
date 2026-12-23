@@ -1,0 +1,18 @@
+[Unit]
+Description=Voice all audiobooks one by one in the background
+
+[Service]
+WorkingDirectory=%h/audiobooks
+Environment=PYTHONUTF8=1
+ExecStart=%h/audiobooks/.venv/bin/python server/night.py
+ExecStopPost=-systemctl --user stop audiobooks-voice.service
+Nice=19
+CPUWeight=5
+MemoryMax=300M
+OOMScoreAdjust=900
+Restart=always
+RestartSec=60
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,36 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q . && python -m py_compile app.pyw start.pyw
+      # The other tests need the voice (148 MB, non-commercial licence) or a sound card and are run by hand.
+      - run: python tests/test_reader.py
+      - run: python tests/test_service.py
+      - run: python tests/test_openreader_words.py
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck server/*.sh && python3 -m py_compile server/*.py
+      - name: Build the server image the way setup.sh does
+        run: |
+          image=$(sed -n 's/^FROM //p' server/Dockerfile)
+          box=$(docker create "$image")
+          docker cp -q "$box:/opt/openreader/embedded-compute-worker/dist" server/dist.orig
+          python3 openreader_words.py server/dist.orig server/patched
+          docker build -q -t audiobooks-openreader server
+          docker run --rm --entrypoint sh audiobooks-openreader -c 'grep -c "audiobooks: word times" /opt/openreader/embedded-compute-worker/dist/app-*.js'

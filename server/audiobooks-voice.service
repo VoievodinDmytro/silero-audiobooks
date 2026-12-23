@@ -1,0 +1,18 @@
+[Unit]
+Description=Silero voice for audiobooks
+
+[Service]
+WorkingDirectory=%h/audiobooks
+ExecStart=%h/audiobooks/.venv/bin/python silero_server.py
+Nice=19
+CPUWeight=5
+CPUQuota=120%
+IOWeight=5
+IOSchedulingClass=idle
+MemoryHigh=1000M
+MemoryMax=1200M
+MemorySwapMax=200M
+OOMScoreAdjust=900
+Restart=on-failure
+RestartSec=20
+NoNewPrivileges=yes

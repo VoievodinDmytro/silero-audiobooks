@@ -1,0 +1,27 @@
+# OpenReader for a small home server. Everything listens on this machine only.
+name: audiobooks
+services:
+  openreader:
+    build: .
+    image: audiobooks-openreader
+    container_name: audiobooks-openreader
+    network_mode: host
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOSTNAME: 127.0.0.1
+      COMPUTE_WORKER_HOST: 127.0.0.1
+      RUNTIME_SEED_JSON: >-
+        {"version":1,"runtimeConfig":{"defaultTtsProvider":"silero"},"providers":[{"slug":"silero","displayName":"Silero (русский)",
+        "providerType":"custom-openai","baseUrl":"http://127.0.0.1:8123/v1","defaultModel":"silero-v5-ru","enabled":true}]}
+    volumes: ["docstore:/app/docstore"]
+    mem_limit: 1300m
+    memswap_limit: 1700m
+    cpus: 1.0
+    cpu_shares: 64
+    blkio_config: {weight: 50}
+    pids_limit: 400
+    security_opt: ["no-new-privileges:true"]
+    logging: {driver: json-file, options: {max-size: 5m, max-file: "2"}}
+volumes:
+  docstore:
