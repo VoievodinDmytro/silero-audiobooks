@@ -18,4 +18,6 @@ order.json
 server/.env
 server/patched/
 server/dist.orig/
+server/timer/
+server/next.orig/
 relay.log

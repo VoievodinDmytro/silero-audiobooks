@@ -21,6 +21,7 @@ jobs:
       - run: python tests/test_reader.py
       - run: python tests/test_service.py
       - run: python tests/test_openreader_words.py
+      - run: python tests/test_openreader_timer.py
   server:
     runs-on: ubuntu-latest
     steps:
@@ -32,5 +33,9 @@ jobs:
           box=$(docker create "$image")
           docker cp -q "$box:/opt/openreader/embedded-compute-worker/dist" server/dist.orig
           python3 openreader_words.py server/dist.orig server/patched
+          mkdir server/next.orig
+          docker cp -q "$box:/app/.next/static" server/next.orig/
+          docker cp -q "$box:/app/.next/server" server/next.orig/
+          python3 openreader_timer.py server/next.orig server/timer
           docker build -q -t audiobooks-openreader server
           docker run --rm --entrypoint sh audiobooks-openreader -c 'grep -c "audiobooks: word times" /opt/openreader/embedded-compute-worker/dist/app-*.js'

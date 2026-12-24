@@ -22,13 +22,17 @@ if ! echo "$hash  model/v5_6_ru.pt" | sha256sum -c --quiet 2>/dev/null; then
     mv model/v5_6_ru.part model/v5_6_ru.pt
 fi
 
-echo "3/5 OpenReader with word times"
+echo "3/5 OpenReader with word times and a sleep timer"
 docker pull -q "$image"
 box=$(docker create "$image")
 mkdir -p server/dist.orig
 docker cp -q "$box:/opt/openreader/embedded-compute-worker/dist/." server/dist.orig/
+mkdir -p server/next.orig
+docker cp -q "$box:/app/.next/static" server/next.orig/
+docker cp -q "$box:/app/.next/server" server/next.orig/
 docker rm "$box" >/dev/null
 .venv/bin/python openreader_words.py server/dist.orig server/patched
+.venv/bin/python openreader_timer.py server/next.orig server/timer
 if [ ! -f server/.env ]; then
     (umask 077; cat > server/.env <<EOF
 BASE_URL=http://127.0.0.1:3003

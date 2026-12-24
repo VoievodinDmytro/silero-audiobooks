@@ -20,6 +20,7 @@ bash ~/audiobooks/server/setup.sh
 - Адрес на самом сервере: `http://127.0.0.1:3003`. Логин и пароль: `~/audiobooks/server/.env`.
 - Что готово: `cd ~/audiobooks && .venv/bin/python server/night.py status`
 - Есть ли время слов: `.venv/bin/python server/words.py часть-названия`
+- Таймер сна: луна рядом со скоростью в проигрывателе, от 5 до 90 минут. Её добавляет `openreader_timer.py` при установке, только для OpenReader 5.7.2.
 - Остановить: `systemctl --user disable --now audiobooks-queue`
 - Порядок: сначала короткие книги. Чтобы поставить книгу вперёд, создай `order.json`: `{"Название файла без .epub": 1}`.
 
