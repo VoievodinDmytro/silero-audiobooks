@@ -155,6 +155,7 @@ def main():
             print(f"folders: {type(e).__name__}: {e}", flush=True)
         why = reasons(True)
         if why:
+            voice(False)  # its own memory would keep us below the limit to come back
             note(resting=why, next=left[0].stem)
             time.sleep(120)
             continue
