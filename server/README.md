@@ -21,6 +21,7 @@ bash ~/audiobooks/server/setup.sh
 - Что готово: `cd ~/audiobooks && .venv/bin/python server/night.py status`
 - Есть ли время слов: `.venv/bin/python server/words.py часть-названия`
 - Таймер сна: луна рядом со скоростью в проигрывателе, от 5 до 90 минут. Её добавляет `openreader_timer.py` при установке, только для OpenReader 5.7.2.
+- Список книг виден сразу целиком (до 200, без «Load more»), а прошлая копия списка показывается, пока грузится свежая: `openreader_shelf.py`.
 - Остановить: `systemctl --user disable --now audiobooks-queue`
 - Порядок: сначала короткие книги. Чтобы поставить книгу вперёд, создай `order.json`: `{"Название файла без .epub": 1}`.
 

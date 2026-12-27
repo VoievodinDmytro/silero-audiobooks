@@ -19,5 +19,6 @@ server/.env
 server/patched/
 server/dist.orig/
 server/timer/
+server/shelf/
 server/next.orig/
 relay.log
